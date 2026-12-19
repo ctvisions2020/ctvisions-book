@@ -24,7 +24,8 @@ if (!slug) {
   pass.set('site', slug);
   if (parts[1] === 'mls') pass.set('page', 'mls');
   document.title = slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-  document.getElementById('app').src = APP + '?' + pass.toString();
+  var CF = 'https://ctvisions-media.corey-945.workers.dev';   // Cloudflare (Stage 1). To go back to Apps Script, use APP here.
+  document.getElementById('app').src = CF + '/?' + pass.toString();
 }
 </script>
 </body>
