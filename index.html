@@ -23,7 +23,10 @@ var q = new URLSearchParams(location.search), pass = new URLSearchParams();
 ['order', 'page', 'key'].forEach(function (k) { if (q.get(k)) pass.set(k, q.get(k)); });
 if (q.get('order')) document.title = 'Your media – CT Visions';
 if (q.get('page') === 'admin') document.title = 'Deliveries – CT Visions';
-document.getElementById('app').src = APP + (pass.toString() ? '?' + pass.toString() : '');
+// Stage 1: the media page and property website edit page load from Cloudflare. Booking, admin and the rest stay on Apps Script.
+var CF = 'https://ctvisions-media.corey-945.workers.dev';
+var toCF = (q.get('order') && !q.get('page')) || ['listingedit', 'listing', 'mls'].indexOf(q.get('page')) >= 0;
+document.getElementById('app').src = (toCF ? CF + '/' : APP) + (pass.toString() ? '?' + pass.toString() : '');
 </script>
 <noscript>Open the booking page: <a href="https://script.google.com/macros/s/AKfycbyPb8m_ikSFaAqCFv8GsLx618_itcpyPnIItWmfAXpXBEQ0oB0FgVQGtvlL-FSFNWv4/exec">Book a CT Visions shoot</a></noscript>
 </body>
